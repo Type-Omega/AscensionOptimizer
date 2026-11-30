@@ -8,6 +8,7 @@ issueTrackerURL = "https://github.com/Type-Omega/AscensionOptimizer/issues"
     version = "${version}"
     displayName = "${mod_name}"
     displayURL = "${mod_url}"
+    logoFile = "assets/ascopt/textures/logo.png"
     authors = "${mod_author}"
     description = '''
 Measured performance fixes for large modpacks. Every optimization can be turned off in config/ascopt-common.toml.
