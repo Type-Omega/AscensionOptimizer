@@ -5,7 +5,7 @@
   "plugin": "com.gtinfinityascension.ascopt.mixin.AscoptMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "ascopt.refmap.json",
-  "mixins": ["spawnchunks.MinecraftServerMixin", "spawnchunks.ServerLevelMixin", "gtcovers.MachineCoverContainerMixin", "gtstreams.SteamBoilerMachineMixin", "gtfluidlookup.ChemicalHelperMixin"],
-  "client": ["gtpreviews.ModularEmiRecipeMixin", "gtpreviews.MultiblockInfoEmiRecipeMixin", "gtpreviews.ModularEmiRecipeAccessor", "gtpreviews.BlockPatternAccessor"],
+  "mixins": ["spawnchunks.MinecraftServerMixin", "spawnchunks.ServerLevelMixin", "gtcovers.MachineCoverContainerMixin", "gtstreams.SteamBoilerMachineMixin", "gtfluidlookup.ChemicalHelperMixin", "gtpreviews.FactoryBlockPatternMixin"],
+  "client": ["gtpreviews.ModularEmiRecipeMixin", "gtpreviews.MultiblockInfoEmiRecipeMixin", "gtpreviews.ModularEmiRecipeAccessor", "gtpreviews.BlockPatternAccessor", "gtpreviews.GTEmiRecipeMixin"],
   "injectors": { "defaultRequire": 1 }
 }

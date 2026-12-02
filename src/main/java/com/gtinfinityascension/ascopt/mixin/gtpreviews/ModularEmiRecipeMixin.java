@@ -1,6 +1,7 @@
 package com.gtinfinityascension.ascopt.mixin.gtpreviews;
 
 import com.gregtechceu.gtceu.integration.emi.multipage.MultiblockInfoEmiRecipe;
+import com.gregtechceu.gtceu.integration.emi.recipe.GTEmiRecipe;
 
 import com.lowdragmc.lowdraglib.emi.ModularEmiRecipe;
 import com.lowdragmc.lowdraglib.gui.widget.WidgetGroup;
@@ -33,6 +34,10 @@ public abstract class ModularEmiRecipeMixin {
         // um grupo vazio 0 x 0 punha três multiblocos por página e as prévias reais se desenhavam umas sobre as outras.
         // ZH: EMI 按此组件的尺寸为配方分页，因此占位组件使用预览的 160 x 160；0 x 0 的空组件会让一页放三个多方块，真正的预览互相重叠。
         if ((Object) this instanceof MultiblockInfoEmiRecipe) return new WidgetGroup(0, 0, PREVIEW_SIZE, PREVIEW_SIZE);
+        // EN: Defer GTRecipeWidget construction for all GTCEu recipes until EMI actually opens the recipe page.
+        // PT: Adia a construção de GTRecipeWidget para todas as receitas GTCEu até o EMI abrir a página.
+        // ZH: 将所有 GTCEu 配方的 GTRecipeWidget 构建推迟到 EMI 实际打开配方页面时。
+        if ((Object) this instanceof GTEmiRecipe) return new WidgetGroup(0, 0, 0, 0);
         return supplier.get();
     }
 }

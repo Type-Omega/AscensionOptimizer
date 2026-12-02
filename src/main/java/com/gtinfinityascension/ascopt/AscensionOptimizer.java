@@ -12,6 +12,7 @@ import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import com.gtinfinityascension.ascopt.gametest.GtFluidLookupGameTests;
+import com.gtinfinityascension.ascopt.gametest.GtPreviewsGameTests;
 import com.gtinfinityascension.ascopt.gametest.GtStreamsGameTests;
 import com.gtinfinityascension.ascopt.mixin.AscoptMixinPlugin;
 import org.apache.logging.log4j.LogManager;
@@ -30,6 +31,7 @@ public final class AscensionOptimizer {
             FMLJavaModLoadingContext.get().getModEventBus().addListener((RegisterGameTestsEvent e) -> {
                 e.register(GtStreamsGameTests.class);
                 e.register(GtFluidLookupGameTests.class);
+                e.register(GtPreviewsGameTests.class);
             });
             if (AscoptMixinPlugin.isFeatureEnabled("gtfluidlookup")) {
                 // EN: Rebuild FLUID_MATERIAL after datapack /reload or tag sync so tag changes are never stale.
