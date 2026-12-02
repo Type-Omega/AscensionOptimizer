@@ -30,6 +30,7 @@ public abstract class FactoryBlockPatternMixin {
     @Inject(method = "aisle", at = @At("HEAD"), cancellable = true)
     private void ascopt$skipAisle(String[] aisle, CallbackInfoReturnable<FactoryBlockPattern> cir) {
         if (MultiblockIngredients.currentCapture() != null) {
+            MultiblockIngredients.markAisle(aisle);
             cir.setReturnValue((FactoryBlockPattern) (Object) this);
         }
     }
@@ -38,6 +39,7 @@ public abstract class FactoryBlockPatternMixin {
     private void ascopt$skipAisleRepeatable(int minRepeat, int maxRepeat, String[] aisle,
                                             CallbackInfoReturnable<FactoryBlockPattern> cir) {
         if (MultiblockIngredients.currentCapture() != null) {
+            MultiblockIngredients.markAisle(aisle);
             cir.setReturnValue((FactoryBlockPattern) (Object) this);
         }
     }
@@ -56,7 +58,9 @@ public abstract class FactoryBlockPatternMixin {
     private void ascopt$capturePredicatesOnBuild(CallbackInfoReturnable<BlockPattern> cir) {
         List<TraceabilityPredicate> target = MultiblockIngredients.currentCapture();
         if (target != null) {
-            target.addAll(symbolMap.values());
+            symbolMap.char2ObjectEntrySet().forEach(e -> {
+                if (MultiblockIngredients.used(e.getCharKey())) target.add(e.getValue());
+            });
             // EN: Abort before returning so memoized pattern suppliers do not cache null.
             // PT: Aborta antes de retornar para que suppliers memoizados não cacheiem null.
             // ZH: 在返回前中止，防止带缓存的 pattern supplier 缓存 null。

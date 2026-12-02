@@ -2,12 +2,11 @@
 
 ## 0.3.0
 
-- **Improved `gtpreviews` (GTCEu, LDLib, EMI):**
-  - `FactoryBlockPatternMixin` + `MultiblockIngredients`: skips 3D `BlockPattern` (`TraceabilityPredicate[][][]`) allocation during EMI reload by reading unique predicates directly from `symbolMap` and aborting `build()` via `CaptureDoneException` (so memoized pattern suppliers never cache `null`).
-  - `GTEmiRecipeMixin` + `ModularEmiRecipeMixin` + `GTRecipeIngredients`: defers `GTRecipeWidget` construction for all GTCEu recipes until EMI opens the recipe page, extracting size, inputs, outputs, and catalysts directly from `GTRecipe`.
-  - Measured on full pack (141 mods, headless `client_bench.py`, 4 GB heap, 5 ON vs 5 OFF): live heap `2,211 MB → 1,703 MB` (`−23.0%`, zero overlap; `2,472 MB → 1,703 MB` vs full EMI reload); GTCEu EMI plugin `100.1 s → 3.73 s` (`−96.3%`), EMI reload `112.4 s → 16.18 s` (`−85.6%`).
-- **New feature `gtfluidlookup` (GTCEu):** Skips the full material/tag scan in `ChemicalHelper#getMaterial(Fluid)` when fluid tags are not bound yet, and clears `ItemMaterialData.FLUID_MATERIAL` on `TagsUpdatedEvent` so `/reload` rebuilds it. Measured with `perf_bench.py` (5 interleaved ON/OFF pairs, `-Xms4G -Xmx4G`): server boot median `46.2 s → 44.2 s` (`−4.3%`).
-- **Tests:** Added `GtFluidLookupGameTests` and `GtPreviewsGameTests` (`./gradlew runGameTestServer`: `All 5 required tests passed`).
+- **`gtpreviews` now also defers GTCEu's recipe pages (GTCEu, LDLib, EMI).** EMI used to build the full `GTRecipeWidget` of every GTCEu recipe while reloading, only to read its slots. The page is now built when it is opened; the slots EMI indexes are read straight from the `GTRecipe` with the page's own rules: the boosted chance at the recipe's tier, non-consumed inputs and programmed circuits as catalysts, the research data item of assembly-line recipes, dimension markers, and no more contents than the page has slots (the research slot shows the extra input when there is one). A dump of every EMI recipe (175 categories, 109,930 recipes) is identical with and without the feature, apart from recycling and ore-diagram entries that already differ between two runs without it.
+- **Multiblock ingredients skip building the 3D pattern.** While EMI reloads, a multiblock's ingredients are read from the symbols its aisles use instead of a built `BlockPattern`; `build()` is aborted with an exception so memoized pattern suppliers never cache `null`.
+- **Measured** on the Type Omega client (141 mods, GPU, 4 GB heap, new world with a fixed seed, 7 runs against 5 of 0.2.3, interleaved): EMI reload 17.2 s instead of 22.7 s (-24 %; ranges 16.5-18.0 s and 21.7-23.7 s); from joining the world to EMI ready 15.2 s instead of 20.7 s (-27 %). Live heap does not change (2,816 MB and 2,811 MB).
+- **New feature `gtfluidlookup` (GTCEu):** `ChemicalHelper#getMaterial(Fluid)` returns `NULL` at once while no fluid tag exists, which is what its full material scan returned anyway; `FLUID_MATERIAL` is rebuilt after `/reload`. Dedicated server, 5 interleaved pairs, 4 GB heap: boot 44.2 s instead of 46.2 s (-4 %, one overlap).
+- **Tests:** `GtFluidLookupGameTests`, `GtPreviewsGameTests` and `GtRecipeIngredientsGameTests` (chances, catalysts and slot limits); `runGameTestServer`: all 6 required tests passed.
 
 ## 0.2.3
 

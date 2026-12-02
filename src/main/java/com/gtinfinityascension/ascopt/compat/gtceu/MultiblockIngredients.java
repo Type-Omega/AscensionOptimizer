@@ -25,6 +25,8 @@ import java.util.Set;
 public final class MultiblockIngredients {
 
     private static final ThreadLocal<List<TraceabilityPredicate>> CAPTURE = new ThreadLocal<>();
+    /** Symbols the skipped aisles use: a pattern may define symbols no aisle places (module parts, spares). */
+    private static final ThreadLocal<it.unimi.dsi.fastutil.chars.CharSet> USED = new ThreadLocal<>();
 
     public static final RuntimeException CAPTURE_DONE = new CaptureDoneException();
 
@@ -44,10 +46,24 @@ public final class MultiblockIngredients {
 
     public static void beginCapture(List<TraceabilityPredicate> target) {
         CAPTURE.set(target);
+        USED.set(new it.unimi.dsi.fastutil.chars.CharOpenHashSet());
     }
 
     public static void endCapture() {
         CAPTURE.remove();
+        USED.remove();
+    }
+
+    public static void markAisle(String[] aisle) {
+        var used = USED.get();
+        if (used == null) return;
+        for (String row : aisle) for (int i = 0; i < row.length(); i++) used.add(row.charAt(i));
+    }
+
+    /** True when {@code symbol} appears in a captured aisle (or no aisle was seen, so nothing can be filtered). */
+    public static boolean used(char symbol) {
+        var used = USED.get();
+        return used == null || used.isEmpty() || used.contains(symbol);
     }
 
     public static void fill(Object recipe, MultiblockMachineDefinition definition) {
