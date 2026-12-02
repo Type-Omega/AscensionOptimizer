@@ -99,6 +99,14 @@ dependencies {
     modCompileOnly("com.gregtechceu.gtceu:gtceu-${minecraft_version}:7.5.3:slim") { transitive = false }
     modCompileOnly("com.lowdragmc.ldlib:ldlib-forge-${minecraft_version}:1.0.52.a") { transitive = false }
     modCompileOnly("dev.emi:emi-forge:1.1.20+${minecraft_version}") { transitive = false }
+
+    // EN: GTCEu and its runtime dependencies only in dev runs (e.g. runGameTestServer); the published jar stays dependency-free.
+    // PT: GTCEu e dependências só no runtime de dev (ex.: runGameTestServer); o jar publicado continua sem dependências obrigatórias.
+    // ZH: GTCEu 及其运行时依赖仅用于开发环境（如 runGameTestServer）；发布的 jar 仍保持无强制依赖。
+    modRuntimeOnly("com.gregtechceu.gtceu:gtceu-${minecraft_version}:7.5.3:slim") { transitive = false }
+    modRuntimeOnly("com.lowdragmc.ldlib:ldlib-forge-${minecraft_version}:1.0.52.a") { transitive = false }
+    modRuntimeOnly("com.tterrag.registrate:Registrate:MC1.20-1.3.11")
+    modRuntimeOnly("dev.toma.configuration:configuration-forge-${minecraft_version}:2.2.0")
 }
 
 mixin {
