@@ -15,6 +15,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Properties;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Decides which mixins load. Each optimization lives in its own package {@code mixin.<feature>} (for example
@@ -24,7 +25,12 @@ import java.util.Set;
 public final class AscoptMixinPlugin implements IMixinConfigPlugin {
 
     private static final String ROOT = "com.gtinfinityascension.ascopt.mixin.";
+    private static final Set<String> DISABLED_FEATURES = ConcurrentHashMap.newKeySet();
     private final Properties switches = new Properties();
+
+    public static boolean isFeatureEnabled(String feature) {
+        return !DISABLED_FEATURES.contains(feature);
+    }
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -35,7 +41,12 @@ public final class AscoptMixinPlugin implements IMixinConfigPlugin {
                     switches.load(reader);
                 }
             }
-            for (String feature : Features.ALL.keySet()) switches.putIfAbsent(feature, "true");
+            for (String feature : Features.ALL.keySet()) {
+                switches.putIfAbsent(feature, "true");
+                if (!Boolean.parseBoolean(switches.getProperty(feature, "true"))) {
+                    DISABLED_FEATURES.add(feature);
+                }
+            }
             try (Writer writer = Files.newBufferedWriter(file)) {
                 switches.store(writer, "Ascension Optimizer: set a feature to false to turn it off (restart needed)");
             }

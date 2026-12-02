@@ -6,7 +6,7 @@ import java.util.Map;
 final class Features {
 
     static final Map<String, String> ALL = Map.of("spawnchunks", "", "gtcovers", "gtceu", "gtstreams", "gtceu",
-            "gtpreviews", "gtceu,emi,ldlib");
+            "gtpreviews", "gtceu,emi,ldlib", "gtfluidlookup", "gtceu");
 
     private Features() {}
 }
