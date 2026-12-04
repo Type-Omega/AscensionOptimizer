@@ -11,6 +11,8 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
+import com.gtinfinityascension.ascopt.gametest.BerCullingGameTests;
+import com.gtinfinityascension.ascopt.gametest.EntityDenseGameTests;
 import com.gtinfinityascension.ascopt.gametest.GtFluidLookupGameTests;
 import com.gtinfinityascension.ascopt.gametest.GtPreviewsGameTests;
 import com.gtinfinityascension.ascopt.gametest.GtStreamsGameTests;
@@ -27,11 +29,14 @@ public final class AscensionOptimizer {
 
     public AscensionOptimizer() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, AscoptConfig.SPEC);
+        FMLJavaModLoadingContext.get().getModEventBus()
+                .addListener((RegisterGameTestsEvent e) -> e.register(EntityDenseGameTests.class));
         if (ModList.get().isLoaded("gtceu")) {
             FMLJavaModLoadingContext.get().getModEventBus().addListener((RegisterGameTestsEvent e) -> {
                 e.register(GtStreamsGameTests.class);
                 e.register(GtFluidLookupGameTests.class);
                 e.register(GtPreviewsGameTests.class);
+                e.register(BerCullingGameTests.class);
             });
             if (AscoptMixinPlugin.isFeatureEnabled("gtfluidlookup")) {
                 // EN: Rebuild FLUID_MATERIAL after datapack /reload or tag sync so tag changes are never stale.
