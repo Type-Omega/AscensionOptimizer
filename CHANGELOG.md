@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.1
 
 - **`gtfluidlookup` also skips repeated empty scans.** During GTCEu's recipe generation the fluid registry already has tag names but no material fluid tag, so the 0.3.0 check (no tags at all) did not fire and every `inputFluids()` call scanned all materials for nothing. The result of that scan depends only on the fluid tag names, which only grow; when a scan comes back empty, calls with the same number of names now return `NULL` at once, exactly what the scan would return. Dedicated server (Type Omega, Java 21, Shenandoah, 4 GB, 3 boots each): JFR samples inside the scan 113 of 2,084 before, 0 of 1,960 after; boot 34.8 s vs 33.1 s, within noise; live heap unchanged (607 MB).
 - **Tests:** `GtFluidLookupGameTests` gains the memo rule and a check that a scan with bound tags is never memoized; `runGameTestServer`: all 14 required tests passed.
