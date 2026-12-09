@@ -20,6 +20,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import com.gtinfinityascension.ascopt.AscensionOptimizer;
+import com.gtinfinityascension.ascopt.compat.gtceu.FluidMaterialScanMemo;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -34,6 +35,7 @@ public final class GtFluidLookupGameTests {
 
     @GameTest(template = "qa_empty_5x5", batch = "gtfluidlookup", timeoutTicks = 40)
     public static void allRegisteredFluidsMatchOriginalScan(GameTestHelper h) {
+        FluidMaterialScanMemo.reset();
         ItemMaterialData.FLUID_MATERIAL.clear();
         // Trigger population through the mixin path after tags are loaded.
         ChemicalHelper.getMaterial(Fluids.WATER);
@@ -54,10 +56,36 @@ public final class GtFluidLookupGameTests {
 
     @GameTest(template = "qa_empty_5x5", batch = "gtfluidlookup", timeoutTicks = 40)
     public static void rebuildsAfterClear(GameTestHelper h) {
+        FluidMaterialScanMemo.reset();
         ItemMaterialData.FLUID_MATERIAL.clear();
         Material steam = ChemicalHelper.getMaterial(GTMaterials.Steam.getFluid());
         h.assertTrue(steam == GTMaterials.Steam,
                 "Expected Steam fluid to resolve to GTMaterials.Steam after clear, got " + steam);
+        h.succeed();
+    }
+
+    @GameTest(template = "qa_empty_5x5", batch = "gtfluidlookup", timeoutTicks = 40)
+    public static void emptyScanMemoOnlyMatchesSameTagCount(GameTestHelper h) {
+        FluidMaterialScanMemo.reset();
+        h.assertFalse(FluidMaterialScanMemo.skip(5), "Fresh memo must not skip");
+        FluidMaterialScanMemo.record(5, true);
+        h.assertTrue(FluidMaterialScanMemo.skip(5), "Empty scan with 5 tag names must skip the next call with 5");
+        h.assertFalse(FluidMaterialScanMemo.skip(6), "A new tag name must force a new scan");
+        FluidMaterialScanMemo.record(5, false);
+        h.assertFalse(FluidMaterialScanMemo.skip(5), "A non-empty scan must clear the memo");
+        FluidMaterialScanMemo.reset();
+        h.succeed();
+    }
+
+    @GameTest(template = "qa_empty_5x5", batch = "gtfluidlookup", timeoutTicks = 40)
+    public static void boundTagsNeverRecordEmptyScan(GameTestHelper h) {
+        FluidMaterialScanMemo.reset();
+        ItemMaterialData.FLUID_MATERIAL.clear();
+        ChemicalHelper.getMaterial(Fluids.WATER);
+        long tags = BuiltInRegistries.FLUID.getTagNames().count();
+        h.assertFalse(FluidMaterialScanMemo.skip(tags),
+                "With material fluid tags bound the scan fills the map, so nothing may be memoized as empty");
+        h.assertFalse(ItemMaterialData.FLUID_MATERIAL.isEmpty(), "Scan with bound tags must fill FLUID_MATERIAL");
         h.succeed();
     }
 

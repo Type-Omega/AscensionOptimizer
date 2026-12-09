@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **`gtfluidlookup` also skips repeated empty scans.** During GTCEu's recipe generation the fluid registry already has tag names but no material fluid tag, so the 0.3.0 check (no tags at all) did not fire and every `inputFluids()` call scanned all materials for nothing. The result of that scan depends only on the fluid tag names, which only grow; when a scan comes back empty, calls with the same number of names now return `NULL` at once, exactly what the scan would return. Dedicated server (Type Omega, Java 21, Shenandoah, 4 GB, 3 boots each): JFR samples inside the scan 113 of 2,084 before, 0 of 1,960 after; boot 34.8 s vs 33.1 s, within noise; live heap unchanged (607 MB).
+- **Tests:** `GtFluidLookupGameTests` gains the memo rule and a check that a scan with bound tags is never memoized; `runGameTestServer`: all 14 required tests passed.
+
 ## 0.3.0
 
 - **`gtpreviews` now also defers GTCEu's recipe pages (GTCEu, LDLib, EMI).** EMI used to build the full `GTRecipeWidget` of every GTCEu recipe while reloading, only to read its slots. The page is now built when it is opened; the slots EMI indexes are read straight from the `GTRecipe` with the page's own rules: the boosted chance at the recipe's tier, non-consumed inputs and programmed circuits as catalysts, the research data item of assembly-line recipes, dimension markers, and no more contents than the page has slots (the research slot shows the extra input when there is one). A dump of every EMI recipe (175 categories, 109,930 recipes) is identical with and without the feature, apart from recycling and ore-diagram entries that already differ between two runs without it.
