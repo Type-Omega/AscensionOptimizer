@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+- **New feature `ldlmeta` (LDLib, client).** LDLib's connected models built a new `textures/<path>.png` `ResourceLocation` for every quad of every GTCEu machine they re-baked, only to look up a metadata map keyed by it; each one also went through `ResourceLocation`'s path check. A sprite's name never changes and that map only changes through `LDLMetadataSection.clearCache()`, so the answer is now kept on the sprite and dropped when `clearCache()` runs. `getMetadata(TextureAtlasSprite)`, `isEmissive` and `getConnection` are overwritten (a cancellable inject would allocate a `CallbackInfoReturnable` per call); their results are the same.
+- **Measured** on the Type Omega client (Java 21, 4 GB, no shader, reference factory, JFR for 90 s after joining, 3 runs each, median and range): memory allocated under `spriteToAbsolute` 17.1 GB (10.2-18.0) → 0.002 GB (0-0.009); allocation on the chunk-meshing threads per CPU sample of those threads 12.1 MB (11.0-12.7) → 8.2 MB (6.7-9.1), -32 %. FPS was not measured.
+- **Tests:** `LdlMetaGameTests` (one lookup per sprite, a new lookup after `clearCache()`, a `null` answer is kept).
+
 ## 0.3.1
 
 - **`gtfluidlookup` also skips repeated empty scans.** During GTCEu's recipe generation the fluid registry already has tag names but no material fluid tag, so the 0.3.0 check (no tags at all) did not fire and every `inputFluids()` call scanned all materials for nothing. The result of that scan depends only on the fluid tag names, which only grow; when a scan comes back empty, calls with the same number of names now return `NULL` at once, exactly what the scan would return. Dedicated server (Type Omega, Java 21, Shenandoah, 4 GB, 3 boots each): JFR samples inside the scan 113 of 2,084 before, 0 of 1,960 after; boot 34.8 s vs 33.1 s, within noise; live heap unchanged (607 MB).
