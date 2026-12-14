@@ -7,7 +7,7 @@ final class Features {
 
     static final Map<String, String> ALL = Map.of("spawnchunks", "", "gtcovers", "gtceu", "gtstreams", "gtceu",
             "gtpreviews", "gtceu,emi,ldlib", "gtfluidlookup", "gtceu", "berculling", "", "entitydense", "", "ldlmeta",
-            "ldlib");
+            "ldlib", "ldlsync", "ldlib");
 
     private Features() {}
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **New feature `ldlsync` (LDLib, server).** LDLib marks each synced field clean after every sync with `BitSet.set(i, false)`, which rescans the BitSet even when the bit is already clear; that was 4 % of the server thread on the reference factory (JFR). A bit is now cleared only when it is set; the BitSet and `onSyncChanged` calls are unchanged.
+- **Tests:** `LdlSyncGameTests` checks 100,000 random set/clear steps against `BitSet.set`; `runGameTestServer`: all 17 required tests passed.
+
 ## 0.3.2
 
 - **New feature `ldlmeta` (LDLib, client).** LDLib's connected models built a new `textures/<path>.png` `ResourceLocation` for every quad of every GTCEu machine they re-baked, only to look up a metadata map keyed by it; each one also went through `ResourceLocation`'s path check. A sprite's name never changes and that map only changes through `LDLMetadataSection.clearCache()`, so the answer is now kept on the sprite and dropped when `clearCache()` runs. `getMetadata(TextureAtlasSprite)`, `isEmissive` and `getConnection` are overwritten (a cancellable inject would allocate a `CallbackInfoReturnable` per call); their results are the same.
