@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.3.3
 
 - **New feature `ldlsync` (LDLib, server).** LDLib marks each synced field clean after every sync with `BitSet.set(i, false)`, which rescans the BitSet even when the bit is already clear; that was 4 % of the server thread on the reference factory (JFR). A bit is now cleared only when it is set; the BitSet and `onSyncChanged` calls are unchanged.
 - **Tests:** `LdlSyncGameTests` checks 100,000 random set/clear steps against `BitSet.set`; `runGameTestServer`: all 17 required tests passed.
