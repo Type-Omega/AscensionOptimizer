@@ -10,7 +10,7 @@ Every optimization is a separate feature that can be turned off in `config/ascop
 
 ## Features
 
-| Feature | What it does | Measured gain (GTIA, 129 mods) |
+| Feature | What it does | Measured gain (Type Omega, 129 mods) |
 | --- | --- | --- |
 | `gtcovers` (needs GTCEu) | GTCEu's `getCovers()` builds a stream and a list on every call, and machines and addons call it every tick; a plain loop replaces it | 2,000 working LV Electric Furnaces with GTNA 0.6.0: 3.93 ms per tick instead of 8.37 (−53 %) |
 | `gtstreams` (needs GTCEu) | `SteamBoilerMachine` builds a `Direction.stream()` pipeline on subscription updates and every 5 ticks in `autoOutput()`; a plain loop over a static `Direction[]` replaces it | 500 working LP Steam Solid Boilers (7 interleaved runs, 1,200 ticks, 4 GB heap): 1.052 ms per tick instead of 1.136 (−7.4 %); worst tick 8.720 ms instead of 11.635 |

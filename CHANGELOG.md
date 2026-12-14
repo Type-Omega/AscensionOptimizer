@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- **Package renamed** from `com.gtinfinityascension.ascopt` to `com.typeomega.ascopt`, and the Maven group to `com.typeomega`. The mod id (`ascopt`), its config file and every feature are unchanged; only code that referenced the old package needs updating.
+
 ## 0.3.3
 
 - **New feature `ldlsync` (LDLib, server).** LDLib marks each synced field clean after every sync with `BitSet.set(i, false)`, which rescans the BitSet even when the bit is already clear; that was 4 % of the server thread on the reference factory (JFR). A bit is now cleared only when it is set; the BitSet and `onSyncChanged` calls are unchanged.
