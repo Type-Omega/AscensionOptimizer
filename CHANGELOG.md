@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- GameTest `recipe_db_matches_plain_scan`: GTCEu RecipeDB must return the same recipe set as a plain scan for real LV–HV recipes (exact, permuted and one-input-missing inputs, plus empty input). This is the parity gate for any future recipe lookup work.
+
 ## 0.4.0
 
 - **Package renamed** from `com.gtinfinityascension.ascopt` to `com.typeomega.ascopt`, and the Maven group to `com.typeomega`. The mod id (`ascopt`), its config file and every feature are unchanged; only code that referenced the old package needs updating.
