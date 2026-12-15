@@ -108,8 +108,7 @@ public final class RecipeLookupParityGameTests {
             }
         }
         List<GTRecipeType> cTypes = new ArrayList<>();
-        List<java.util.Map<com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability<?>, List<Object>>> cMaps =
-                new ArrayList<>();
+        List<java.util.Map<com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability<?>, List<Object>>> cMaps = new ArrayList<>();
         for (GTRecipeType type : types()) {
             List<GTRecipe> all = RecipeLookupOracle.recipesOf(h.getLevel().getRecipeManager(), type);
             for (int i = 0; i < all.size(); i += Math.max(1, all.size() / SAMPLE_PER_TYPE)) {
