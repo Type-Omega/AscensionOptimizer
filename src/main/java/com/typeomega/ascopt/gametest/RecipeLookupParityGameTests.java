@@ -33,7 +33,8 @@ public final class RecipeLookupParityGameTests {
     private static List<GTRecipeType> types() {
         return List.of(GTRecipeTypes.MACERATOR_RECIPES, GTRecipeTypes.ASSEMBLER_RECIPES,
                 GTRecipeTypes.CHEMICAL_RECIPES, GTRecipeTypes.ELECTROLYZER_RECIPES, GTRecipeTypes.MIXER_RECIPES,
-                GTRecipeTypes.CENTRIFUGE_RECIPES, GTRecipeTypes.BLAST_RECIPES);
+                GTRecipeTypes.CENTRIFUGE_RECIPES, GTRecipeTypes.BLAST_RECIPES, GTRecipeTypes.CUTTER_RECIPES,
+                GTRecipeTypes.PACKER_RECIPES);
     }
 
     /** Every recipe RecipeDB offers before the predicate accepts one; the predicate here accepts none. */
@@ -128,6 +129,33 @@ public final class RecipeLookupParityGameTests {
                 "every group has cases: exact=" + exact + " permuted=" + permuted + " missing=" + missing);
         AscensionOptimizer.LOGGER.info("RecipeDB parity: exact={} permuted={} missing={} empty={}", exact, permuted,
                 missing, emptyCases);
+        h.succeed();
+    }
+
+    @GameTest(template = "qa_empty_5x5", batch = "recipedb", timeoutTicks = 200)
+    public static void recipeDbRespectsPredicateRejectionAndOrder(GameTestHelper h) {
+        int checked = 0;
+        for (GTRecipeType type : List.of(GTRecipeTypes.CUTTER_RECIPES, GTRecipeTypes.ASSEMBLER_RECIPES)) {
+            List<GTRecipe> all = RecipeLookupOracle.recipesOf(h.getLevel().getRecipeManager(), type);
+            for (GTRecipe r : all) {
+                List<ItemStack> items = new ArrayList<>();
+                List<FluidStack> fluids = new ArrayList<>();
+                var map = RecipeLookupOracle.inputsFor(r, items, fluids);
+                if (map == null) continue;
+                List<GTRecipe> offered = dbAll(type, items, fluids);
+                if (offered.size() < 2) continue;
+
+                GTRecipe first = offered.get(0);
+                GTRecipe second = offered.get(1);
+                GTRecipe accepted = type.db().find(map, cand -> cand != first);
+                h.assertTrue(accepted == second,
+                        type.registryName + ": rejecting first should yield second (" + second.getId() + "), got "
+                                + (accepted == null ? "null" : accepted.getId()));
+                checked++;
+                if (checked >= 10) break;
+            }
+        }
+        h.assertTrue(checked > 0, "expected at least 1 multi-candidate case");
         h.succeed();
     }
 }
