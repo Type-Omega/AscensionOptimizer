@@ -149,8 +149,8 @@ public final class RecipeLookupParityGameTests {
                 GTRecipe second = offered.get(1);
                 GTRecipe accepted = type.db().find(map, cand -> cand != first);
                 h.assertTrue(accepted == second,
-                        type.registryName + ": rejecting first should yield second (" + second.getId() + "), got "
-                                + (accepted == null ? "null" : accepted.getId()));
+                        type.registryName + ": rejecting first should yield second (" + second.getId() + "), got " +
+                                (accepted == null ? "null" : accepted.getId()));
                 checked++;
                 if (checked >= 10) break;
             }
